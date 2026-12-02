@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7ef9ff" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#0095ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#001f4d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="alloy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6a89b8"/>
+      <stop offset="50%" stop-color="#294066"/>
+      <stop offset="100%" stop-color="#111d33"/>
+    </linearGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#b8ffff"/>
+      <stop offset="45%" stop-color="#23d5ff"/>
+      <stop offset="100%" stop-color="#0066cc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#coreGlow)"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#245b9e" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <circle cx="60" cy="60" r="36" fill="none" stroke="#39d0ff" stroke-width="1.5" opacity="0.6"/>
+  <polygon points="60,16 96,78 24,78" fill="url(#alloy)" stroke="#5ea8ff" stroke-width="2"/>
+  <polygon points="60,26 84,70 36,70" fill="url(#crystal)" stroke="#d9ffff" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="6" y1="54" x2="46" y2="54" stroke="#5bf7ff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="74" y1="54" x2="114" y2="54" stroke="#5bf7ff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="60" cy="54" r="6" fill="#ffffff"/>
+</svg>

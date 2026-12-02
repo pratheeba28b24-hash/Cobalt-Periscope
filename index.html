@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cobalt Periscope</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="bg-mine-backdrop" aria-hidden="true"></div>
+
+    <!-- 1. MAIN MENU SCREEN -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-card glass-panel">
+        <div class="emblem-wrap">
+          <img src="assets/cobalt-emblem.svg" alt="Cobalt Periscope Emblem" class="emblem-img">
+        </div>
+        <div class="subtitle-tag">DEEP-CRUST COBALT MINES · 4-SECTOR EXPEDITION</div>
+        <h1 class="game-title">Cobalt Periscope</h1>
+        <p class="menu-desc">
+          Rotate cobalt-alloy prism stalks inside deep-crust periscope arrays to redirect light beams, activate targets on the beat, evade patrolling sentries, and survive magnetic ore tremors.
+        </p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary btn-lg">
+            <span class="btn-icon">▶</span> START GAME
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary">
+            <span class="btn-icon">◈</span> LEVEL SELECTION
+          </button>
+          <button id="btn-instructions" class="btn btn-ghost">
+            <span class="btn-icon">?</span> CONTROLS &amp; BRIEFING
+          </button>
+        </div>
+
+        <div class="menu-footer-pills">
+          <span class="pill">4 Progressive Levels</span>
+          <span class="pill">Exact-Match Move Refunds</span>
+          <span class="pill">Sentries &amp; Magnetic Tremors</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LEVEL SELECTION SCREEN (4 LEVELS + LOCK PROGRESSION) -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="panel-container glass-panel">
+        <div class="panel-header">
+          <div>
+            <div class="subtitle-tag">SECTOR DEPLOYMENT</div>
+            <h2 class="panel-title">LEVEL SELECTION</h2>
+          </div>
+          <button id="btn-levels-back" class="btn btn-ghost btn-sm">← MAIN MENU</button>
+        </div>
+
+        <div class="level-grid level-grid-4">
+          <article class="level-card" data-level="1">
+            <div class="level-card-top">
+              <span class="level-badge">LEVEL 1 · EASY</span>
+              <span class="lock-status" id="lock-status-1">UNLOCKED</span>
+            </div>
+            <h3>Periscope Training</h3>
+            <p>2 connected nodes, 1 stationary target, 1 slow sentry, and a generous move budget to master exact-alignment refunds.</p>
+            <ul class="level-meta">
+              <li><span>Nodes</span><strong>2 Connected</strong></li>
+              <li><span>Sentries</span><strong>1 Slow Patrol</strong></li>
+              <li><span>Tremors</span><strong>None</strong></li>
+              <li><span>Move Budget</span><strong>12 Moves</strong></li>
+            </ul>
+            <div class="level-best" id="best-lvl-1">Best Score: —</div>
+            <button class="btn btn-primary btn-block start-level-btn" id="btn-start-lvl-1" data-level="1">PLAY LEVEL 1</button>
+          </article>
+
+          <article class="level-card" data-level="2">
+            <div class="level-card-top">
+              <span class="level-badge badge-medium">LEVEL 2 · EASY–MEDIUM</span>
+              <span class="lock-status" id="lock-status-2">LOCKED</span>
+            </div>
+            <h3>Sentry Corridor</h3>
+            <p>3 connected nodes, 2 patrolling sentries, and a moving light target requiring rhythmic confirmation timing.</p>
+            <ul class="level-meta">
+              <li><span>Nodes</span><strong>3 Connected</strong></li>
+              <li><span>Sentries</span><strong>2 Patrols</strong></li>
+              <li><span>Targets</span><strong>Moving Target</strong></li>
+              <li><span>Move Budget</span><strong>13 Moves</strong></li>
+            </ul>
+            <div class="level-best" id="best-lvl-2">Best Score: —</div>
+            <button class="btn btn-primary btn-block start-level-btn" id="btn-start-lvl-2" data-level="2">LOCKED</button>
+          </article>
+
+          <article class="level-card level-card-l3" data-level="3">
+            <div class="level-card-top">
+              <span class="level-badge badge-alert">LEVEL 3 · MEDIUM</span>
+              <span class="lock-status" id="lock-status-3">LOCKED</span>
+            </div>
+            <h3>Magnetic Tremor Challenge</h3>
+            <p>4 connected nodes with regular magnetic ore tremors that disturb prism orientations, plus dual patrolling sentries.</p>
+            <ul class="level-meta">
+              <li><span>Nodes</span><strong>4 Connected</strong></li>
+              <li><span>Sentries</span><strong>2 Fast Patrols</strong></li>
+              <li><span>Tremors</span><strong>Active Intervals</strong></li>
+              <li><span>Move Budget</span><strong>14 Moves</strong></li>
+            </ul>
+            <div class="level-best" id="best-lvl-3">Best Score: —</div>
+            <button class="btn btn-primary btn-block start-level-btn" id="btn-start-lvl-3" data-level="3">LOCKED</button>
+          </article>
+
+          <article class="level-card level-card-l4" data-level="4">
+            <div class="level-card-top">
+              <span class="level-badge badge-hard">LEVEL 4 · HARD</span>
+              <span class="lock-status" id="lock-status-4">LOCKED</span>
+            </div>
+            <h3>Deep Mine Finale</h3>
+            <p>5 interconnected nodes, 3 sentries, frequent magnetic tremors, strict move budget, and sequential beam targets.</p>
+            <ul class="level-meta">
+              <li><span>Nodes</span><strong>5 Connected</strong></li>
+              <li><span>Sentries</span><strong>3 Varied Patrols</strong></li>
+              <li><span>Targets</span><strong>Sequential (T1→T2)</strong></li>
+              <li><span>Move Budget</span><strong>15 Moves (Strict)</strong></li>
+            </ul>
+            <div class="level-best" id="best-lvl-4">Best Score: —</div>
+            <button class="btn btn-primary btn-block start-level-btn" id="btn-start-lvl-4" data-level="4">LOCKED</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INSTRUCTIONS SCREEN -->
+    <section id="screen-instructions" class="screen" aria-label="Instructions">
+      <div class="panel-container glass-panel instructions-panel">
+        <div class="panel-header">
+          <div>
+            <div class="subtitle-tag">OPERATOR BRIEFING</div>
+            <h2 class="panel-title">CONTROLS &amp; MECHANICS</h2>
+          </div>
+          <button id="btn-instructions-back" class="btn btn-ghost btn-sm">← BACK</button>
+        </div>
+
+        <div class="instructions-grid">
+          <div class="info-block">
+            <h4>⌨ Keyboard &amp; Mouse Controls</h4>
+            <div class="key-list">
+              <div><kbd>A</kbd> / <kbd>←</kbd> Rotate selected prism counterclockwise</div>
+              <div><kbd>D</kbd> / <kbd>→</kbd> Rotate selected prism clockwise</div>
+              <div><kbd>W</kbd> / <kbd>↑</kbd> Select the <strong>previous</strong> prism</div>
+              <div><kbd>S</kbd> / <kbd>↓</kbd> Select the <strong>next</strong> prism</div>
+              <div><kbd>Space</kbd> Confirm prism alignment / Launch Pod</div>
+              <div><kbd>R</kbd> Restart current level &nbsp;|&nbsp; <kbd>Esc</kbd> Pause / Resume</div>
+              <div><strong>Mouse:</strong> Click prism stalks, canvas rotation arrows, or bottom deck controls.</div>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h4>◈ Move Budget &amp; Refunds</h4>
+            <p>Every rotation consumes <strong>1 move</strong>. Confirming with <strong>Space</strong> on an exact target or node alignment <strong>refunds moves</strong>! Incorrect confirmations do not refund moves and cost 1 move. Reach the exit before moves hit 0.</p>
+          </div>
+
+          <div class="info-block">
+            <h4>▲ Sentries &amp; Moving Targets</h4>
+            <p>Patrolling sentries sweep along mine tracks with visible detection zones. Wait until the corridor is <strong>CLEAR</strong> before launching your pod, and time moving targets (Level 2) or sequential targets (Level 4) carefully.</p>
+          </div>
+
+          <div class="info-block">
+            <h4>⚡ Magnetic Ore Tremors</h4>
+            <p>In Levels 3 and 4, watch for visual &amp; audio <strong>Tremor Warnings</strong>. Tremors disturb prism orientations—quickly re-align disturbed prisms to restore your beam chain and safe corridor.</p>
+          </div>
+        </div>
+
+        <div class="instructions-cta">
+          <button id="btn-instructions-play" class="btn btn-primary">START LEVEL 1 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen" aria-label="Gameplay">
+      <header class="hud-bar" aria-label="Game HUD">
+        <div class="hud-brand-group">
+          <div class="hud-chip chip-level">
+            <span class="hud-label">LEVEL &amp; DIFFICULTY</span>
+            <span id="hud-level" class="hud-value">LVL 1 · EASY</span>
+          </div>
+          <div class="hud-chip chip-progress">
+            <span class="hud-label">ALIGNMENT PROGRESS</span>
+            <div class="progress-inline">
+              <div class="progress-track"><div id="hud-progress-bar" class="progress-fill"></div></div>
+              <span id="hud-progress-text" class="hud-value">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-metrics-grid">
+          <div class="hud-chip" id="chip-budget">
+            <span class="hud-label">◈ MOVES LEFT</span>
+            <span id="hud-budget" class="hud-value accent-cyan">12</span>
+          </div>
+          <div class="hud-chip">
+            <span class="hud-label">↺ REFUNDED</span>
+            <span id="hud-refunded" class="hud-value accent-green">0</span>
+          </div>
+          <div class="hud-chip">
+            <span class="hud-label">◎ ACTIVE PRISM</span>
+            <span id="hud-prism" class="hud-value">P1 / 2</span>
+          </div>
+          <div class="hud-chip">
+            <span class="hud-label">➤ BEAM DIR</span>
+            <span id="hud-direction" class="hud-value">E (90°)</span>
+          </div>
+          <div class="hud-chip">
+            <span class="hud-label">✦ TARGETS</span>
+            <span id="hud-alignment" class="hud-value">0 / 1</span>
+          </div>
+          <div class="hud-chip" id="chip-sentry">
+            <span class="hud-label">▲ SENTRY WARN</span>
+            <span id="hud-sentry" class="hud-value accent-green">CLEAR</span>
+          </div>
+          <div class="hud-chip" id="chip-tremor">
+            <span class="hud-label">⚡ TREMOR WARN</span>
+            <span id="hud-tremor" class="hud-value">INACTIVE</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <div class="hud-chip chip-score">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value accent-gold">0</span>
+          </div>
+          <button id="btn-audio" class="icon-btn" title="Toggle Audio" aria-label="Toggle Audio">🔊</button>
+          <button id="btn-restart-hud" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↺</button>
+          <button id="btn-pause-hud" class="icon-btn" title="Pause / Resume (Esc)" aria-label="Pause Game">⏸</button>
+        </div>
+      </header>
+
+      <main class="canvas-stage">
+        <div class="canvas-frame">
+          <canvas id="game-canvas"></canvas>
+          <div id="guide-banner" class="guide-banner">
+            <span class="guide-badge">OBJ</span>
+            <span id="guide-text">Align prism P1 toward P2 and press SPACE.</span>
+          </div>
+        </div>
+      </main>
+
+      <footer class="control-deck" aria-label="Periscope Controls">
+        <div class="rhythm-meter" title="Beat Synchronization Meter">
+          <span class="rhythm-label">RHYTHM BEAT</span>
+          <div class="rhythm-track">
+            <div id="rhythm-dot" class="rhythm-dot"></div>
+            <div class="rhythm-sweetspot"></div>
+          </div>
+          <span id="rhythm-feedback" class="rhythm-feedback">SYNC</span>
+        </div>
+
+        <div class="deck-buttons">
+          <button id="ctrl-prev" class="ctrl-btn" title="Previous Prism (W / ↑)">▲ PREV PRISM</button>
+          <button id="ctrl-ccw" class="ctrl-btn ctrl-rotate" title="Rotate Counterclockwise (A / ←)">↺ CCW</button>
+          <button id="ctrl-confirm" class="ctrl-btn ctrl-confirm" title="Confirm Alignment (Space)">✓ CONFIRM ALIGNMENT</button>
+          <button id="ctrl-cw" class="ctrl-btn ctrl-rotate" title="Rotate Clockwise (D / →)">↻ CW</button>
+          <button id="ctrl-next" class="ctrl-btn" title="Next Prism (S / ↓)">▼ NEXT PRISM</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 5. PAUSE OVERLAY -->
+    <div id="overlay-pause" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+      <div class="modal-card glass-panel">
+        <div class="subtitle-tag">SYSTEM STANDBY</div>
+        <h2>GAME PAUSED</h2>
+        <p class="modal-sub">Periscope array locked in stasis.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary">▶ RESUME</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">↺ RESTART LEVEL</button>
+          <button id="btn-pause-levels" class="btn btn-secondary">◈ LEVEL SELECTION</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">⌂ MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. LEVEL COMPLETION OVERLAY (Levels 1-3) -->
+    <div id="overlay-victory" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
+      <div class="modal-card glass-panel modal-victory">
+        <div class="subtitle-tag">SECTOR SECURED</div>
+        <h2 id="victory-title">LEVEL COMPLETE!</h2>
+        <p id="victory-message" class="modal-sub">Safe corridor revealed and exit reached.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>SCORE</span>
+            <strong id="vic-score" class="accent-gold">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>MOVES LEFT</span>
+            <strong id="vic-left" class="accent-cyan">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>REFUNDED</span>
+            <strong id="vic-refunded" class="accent-green">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary">NEXT LEVEL ▶</button>
+          <button id="btn-vic-replay" class="btn btn-secondary">↺ REPLAY LEVEL</button>
+          <button id="btn-vic-menu" class="btn btn-ghost">⌂ MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. FINAL VICTORY OVERLAY (Level 4 Completed) -->
+    <div id="overlay-final-victory" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Final Victory">
+      <div class="modal-card glass-panel modal-final-victory">
+        <div class="subtitle-tag accent-gold">EXPEDITION COMPLETE</div>
+        <h2>DEEP MINE CONQUERED!</h2>
+        <p class="modal-sub">You calibrated all four cobalt-alloy periscope networks, evaded every sentry patrol, survived the magnetic tremors, and escaped the deepest cobalt mine!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>FINAL SCORE</span>
+            <strong id="fvic-score" class="accent-gold">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>MOVES USED</span>
+            <strong id="fvic-used">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>REFUNDED</span>
+            <strong id="fvic-refunded" class="accent-green">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-fvic-levels" class="btn btn-primary">◈ REPLAY ANY LEVEL</button>
+          <button id="btn-fvic-menu" class="btn btn-ghost">⌂ MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. GAME OVER OVERLAY -->
+    <div id="overlay-gameover" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+      <div class="modal-card glass-panel modal-gameover">
+        <div class="subtitle-tag badge-danger-text">MISSION FAILED</div>
+        <h2>SIGNAL LOST</h2>
+        <p id="gameover-reason" class="modal-sub">Move budget reached zero before reaching the exit.</p>
+
+        <div class="stats-grid stats-grid-2">
+          <div class="stat-box">
+            <span>SCORE</span>
+            <strong id="go-score" class="accent-gold">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>MOVES USED</span>
+            <strong id="go-used">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary">↺ INSTANT RESTART</button>
+          <button id="btn-go-levels" class="btn btn-secondary">◈ LEVEL SELECTION</button>
+          <button id="btn-go-menu" class="btn btn-ghost">⌂ MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
